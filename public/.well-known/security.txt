@@ -1,4 +1,4 @@
-Contact: mailto:UZUPELNIJ-W-config.py
+Contact: mailto:kontakt@iatlas.pl
 Expires: 2027-11-22T00:00:00.000Z
 Preferred-Languages: pl, en
 Canonical: https://iatlas.pl/.well-known/security.txt

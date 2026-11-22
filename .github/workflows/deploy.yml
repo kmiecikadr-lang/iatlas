@@ -1,0 +1,30 @@
+name: Wdrożenie strony na hosting (FTP)
+
+# Strona wgrywa się sama po każdej zmianie w gałęzi main.
+# Można też uruchomić ręcznie: zakładka Actions -> "Wdrożenie strony" -> Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    name: Wgraj pliki na serwer
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@v4
+
+      - name: Dołącz .htaccess (nagłówki bezpieczeństwa)
+        run: cp home-pl/.htaccess public/.htaccess
+
+      - name: Wgraj przez FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ secrets.FTP_PORT || 21 }}
+          protocol: ${{ secrets.FTP_PROTOCOL || 'ftps' }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+          local-dir: ./public/

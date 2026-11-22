@@ -1,5 +1,5 @@
 # iAtlas – strona iatlas.pl (PL + EN)
-- `public/` – gotowa strona (to jest publikowane)
-- `source/` – generator (`config.py` = dane operatora, `build.py` = budowanie do `dist/`)
-- `home-pl/.htaccess` – nagłówki bezpieczeństwa, jeśli strona stoi na hostingu home.pl (FTP)
-- `vercel.json` – nagłówki i przekierowanie www, jeśli strona stoi na Vercel
+- `public/` – gotowa strona (wgrywana na hosting przez FTP po każdym pushu do `main`)
+- `source/` – generator (`config.py` = dane operatora, `build.py` buduje do `dist/`)
+- `home-pl/.htaccess` – nagłówki bezpieczeństwa (dołączane automatycznie przy wdrożeniu)
+- Sekrety repozytorium: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (opcjonalnie FTP_PORT, FTP_PROTOCOL, FTP_SERVER_DIR)

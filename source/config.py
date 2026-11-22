@@ -2,10 +2,10 @@
 # JEDYNE MIEJSCE DO UZUPEŁNIENIA DANYCH. Puste pole = na stronie
 # pojawi się żółty znacznik [DO UZUPEŁNIENIA].
 # ============================================================
-OPERATOR_NAME = ""        # np. "Adrian Kmiecik" lub pełna nazwa firmy
-OPERATOR_ADDRESS = ""     # adres do doręczeń / siedziby
-OPERATOR_TAX_ID = ""      # NIP (jeśli prowadzisz działalność)
-CONTACT_EMAIL = ""        # publiczny e-mail do kontaktu i spraw RODO
+OPERATOR_NAME = "Adrian Kmiecik – dbajOBHP"        # np. "Adrian Kmiecik" lub pełna nazwa firmy
+OPERATOR_ADDRESS = "ul. Przełajska 43F/1, 41-250 Czeladź"     # adres do doręczeń / siedziby
+OPERATOR_TAX_ID = "6252490917"      # NIP (jeśli prowadzisz działalność)
+CONTACT_EMAIL = "kontakt@iatlas.pl"        # publiczny e-mail do kontaktu i spraw RODO
 APP_URL = ""              # adres aplikacji (np. https://app.iatlas.pl) - gdy pusty, strona pokazuje "Wkrótce"
 APP_STORE_URL = ""        # link do App Store (gdy gotowy)
 PLAY_STORE_URL = ""       # link do Google Play (gdy gotowy)
