@@ -151,11 +151,11 @@ HOME = {
 "pl": dict(
  title="iAtlas – Twój trening. Twój progres.",
  desc="iAtlas to aplikacja do planowania i zapisywania treningów: własny plan, atlas ćwiczeń z techniką, dziennik, wykresy i rekordy. Wkrótce na iOS i Android.",
- eyebrow="iAtlas · wkrótce na telefonach",
+ eyebrow="iAtlas · wersja testowa",
  h1="Twój trening.<br><em>Twój progres.</em>",
  sub="Zaplanuj trening, zapisuj każdą serię i bieg, patrz jak rosną Twoje wyniki. Wszystko w jednej aplikacji na telefon.",
  soon="Aplikacja już wkrótce w App Store i Google Play",
- write="Napisz do nas", login="Zaloguj się", signup="Zarejestruj się",
+ write="Napisz do nas", login="Zaloguj się", signup="Zarejestruj się", trial="14 dni PREMIUM za darmo, bez karty",
  appstore="Pobierz z App Store", play="Pobierz z Google Play",
  phone_day="Dzisiaj", phone_title="Trening A – nogi", ex=[("Przysiad ze sztangą","4 × 8 · 80 kg",1),("Martwy ciąg rumuński","3 × 10 · 70 kg",1),("Wykroki z hantlami","3 × 12 · 20 kg",0)],
  sample="Przykładowy widok",
@@ -166,8 +166,8 @@ HOME = {
         ("coach","Wsparcie trenera","Trener może zobaczyć Twoje postępy i pomóc, gdy utkniesz – to Ty decydujesz, z kim współpracujesz.")],
  s_h="Jak to działa", steps=[("Załóż konto","Wystarczy e-mail i hasło."),("Ułóż plan","Dodaj ćwiczenia, serie i powtórzenia."),("Trenuj i zapisuj","Notuj wyniki i obserwuj postępy tydzień po tygodniu.")],
  q_h="Najczęstsze pytania",
- faq=[("Ile to kosztuje?","Szczegóły oferty i okresu próbnego podamy przed startem. Niczego nie pobierzemy bez Twojej wyraźnej zgody."),
-      ("Na jakich urządzeniach będzie działać?","Planujemy aplikacje na iPhone’y i telefony z Androidem oraz dostęp przez przeglądarkę."),
+ faq=[("Ile to kosztuje?","Zaczynasz od 14 dni PREMIUM za darmo, bez podawania karty. Potem zostaje darmowe konto z atlasem ćwiczeń, a pełne plany, dziennik i AI są w płatnych pakietach. Ceny podamy przed startem sprzedaży i niczego nie pobierzemy bez Twojej wyraźnej zgody."),
+      ("Na jakich urządzeniach działa?","Dziś w przeglądarce na telefonie i komputerze – możesz dodać ją do ekranu głównego jak aplikację. Wersje do App Store i Google Play są w przygotowaniu."),
       ("Czy moje dane są bezpieczne?","Połączenia są szyfrowane, hasła przechowujemy wyłącznie w postaci zaszyfrowanej, a dostęp do danych jest ograniczony. Nie sprzedajemy danych. Szczegóły w polityce prywatności."),
       ("Czy iAtlas zastępuje lekarza lub trenera?","Nie. To narzędzie do planowania i zapisywania treningów. Przed rozpoczęciem aktywności, zwłaszcza po kontuzji, skonsultuj się z lekarzem.")],
  c_h="Masz pytanie?", c_p="Napisz do nas – odpowiemy najszybciej, jak to możliwe.",
@@ -176,11 +176,11 @@ HOME = {
 "en": dict(
  title="iAtlas – Your training. Your progress.",
  desc="iAtlas is an app for planning and logging workouts: your own plan, an exercise atlas with technique, a training log, charts and records. Coming soon to iOS and Android.",
- eyebrow="iAtlas · coming soon to mobile",
+ eyebrow="iAtlas · early access",
  h1="Your training.<br><em>Your progress.</em>",
  sub="Plan your workouts, log every set and run, and watch your results grow. All in one mobile app.",
  soon="App coming soon to the App Store and Google Play",
- write="Contact us", login="Sign in", signup="Sign up",
+ write="Contact us", login="Sign in", signup="Sign up", trial="14 days of PREMIUM free, no card",
  appstore="Download on the App Store", play="Get it on Google Play",
  phone_day="Today", phone_title="Workout A – legs", ex=[("Barbell squat","4 × 8 · 80 kg",1),("Romanian deadlift","3 × 10 · 70 kg",1),("Dumbbell lunges","3 × 12 · 20 kg",0)],
  sample="Sample view",
@@ -191,8 +191,8 @@ HOME = {
         ("coach","Trainer support","A trainer can see your progress and help when you get stuck – you decide who you work with.")],
  s_h="How it works", steps=[("Create an account","Just an email and a password."),("Build your plan","Add exercises, sets and reps."),("Train and log","Record results and watch progress week after week.")],
  q_h="Frequently asked questions",
- faq=[("How much does it cost?","We will publish the offer and free trial details before launch. We will never charge you without your explicit consent."),
-      ("Which devices will it run on?","We plan apps for iPhone and Android phones, plus access through a web browser."),
+ faq=[("How much does it cost?","You start with 14 days of PREMIUM for free, no card needed. After that you keep a free account with the exercise atlas, while full plans, the log and AI are in paid packages. We will publish prices before sales start and never charge you without your explicit consent."),
+      ("Which devices does it run on?","Today in the browser on your phone and computer – you can add it to your home screen like an app. App Store and Google Play versions are in the works."),
       ("Is my data safe?","Connections are encrypted, passwords are stored only in hashed form, and data access is restricted. We do not sell your data. See the privacy policy for details."),
       ("Does iAtlas replace a doctor or a trainer?","No. It is a tool for planning and logging workouts. Before starting physical activity, especially after an injury, consult a doctor.")],
  c_h="Got a question?", c_p="Write to us – we will reply as soon as we can.",
@@ -220,7 +220,7 @@ def header(lang, key, other_url):
     home = URL[lang]["home"]
     menu = "".join(f'<a class="hide-m" href="{home}{href}">{t}</a>' for href, t in h["menu"])
     if C.APP_URL.strip():
-        right = f'<a class="btn hide-m" href="{html.escape(C.APP_URL)}">{h["login"]}</a>'
+        right = f'<a class="btn hide-m" href="{html.escape(C.APP_URL)}/auth">{h["login"]}</a>'
     else:
         right = ""
     return (f'<body><a class="skip" href="#main">{h["skip"]}</a><header class="top"><div class="wrap bar">'
@@ -240,8 +240,9 @@ def home_page(lang):
     h = HOME[lang]
     ids = ("funkcje", "jak") if lang == "pl" else ("features", "how")
     if C.APP_URL.strip():
-        cta = (f'<a class="btn" href="{html.escape(C.APP_URL)}">{h["signup"]}</a>'
-               f'<a class="btn ghost" href="{html.escape(C.APP_URL)}">{h["login"]}</a>')
+        cta = (f'<a class="btn" href="{html.escape(C.APP_URL)}/auth?mode=signup">{h["signup"]}</a>'
+               f'<a class="btn ghost" href="{html.escape(C.APP_URL)}/auth">{h["login"]}</a>'
+               f'<span class="soon">{h["trial"]}</span>')
     else:
         cta = f'<span class="soon">{h["soon"]}</span><a class="btn ghost" href="{mail_href(lang)}">{h["write"]}</a>'
     stores = ""
