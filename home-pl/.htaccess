@@ -4,8 +4,16 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 AddDefaultCharset UTF-8
 
-# Wymuś HTTPS
 RewriteEngine On
+
+# www.iatlas.pl → iatlas.pl (301)
+RewriteCond %{HTTP_HOST} ^www\.iatlas\.pl$ [NC]
+RewriteRule ^ https://iatlas.pl%{REQUEST_URI} [L,R=301]
+
+# Usunięcie konta jest w aplikacji
+RewriteRule ^usun-konto/?$ https://app.iatlas.pl/usun-konto [L,R=301]
+
+# Wymuś HTTPS
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
@@ -27,4 +35,5 @@ RewriteRule ^\.(?!well-known/) - [F,L]
   ExpiresActive On
   ExpiresByType text/css "access plus 1 week"
   ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
 </IfModule>
